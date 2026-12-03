@@ -3,11 +3,13 @@ on: [workflow_dispatch, push]
 jobs:
   build:
     runs-on: windows-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: false
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
       - run: pip install pillow && python -c "from PIL import Image;Image.open('icon.jpg').save('icon.ico',sizes=[(256,256),(64,64),(32,32)])"
-      - run: npm install && npx electron-builder --win nsis
+      - run: npm install && npx electron-builder --win nsis --publish never
       - uses: actions/upload-artifact@v4
         with: { name: WasenderPRO-EXE, path: dist/WasenderPRO-Setup.exe }
