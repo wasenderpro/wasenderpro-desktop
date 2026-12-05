@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
-      - run: pip3 install pillow && python3 -c "from PIL import Image;Image.open('icon.jpg').resize((512,512)).save('icon.png')"
+      - run: sips -z 512 512 -s format png icon.jpg --out icon.png
       - run: npm install && npx electron-builder --mac dmg --publish never
       - uses: actions/upload-artifact@v4
         with: { name: WasenderPRO-Mac, path: dist/WasenderPRO-Mac.dmg }

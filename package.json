@@ -13,14 +13,7 @@
       "artifactName": "WasenderPRO-Setup.exe"
     },
     "mac": {
-      "target": [
-        {
-          "target": "dmg",
-          "arch": [
-            "universal"
-          ]
-        }
-      ],
+      "target": "dmg",
       "icon": "icon.png",
       "identity": null
     },
